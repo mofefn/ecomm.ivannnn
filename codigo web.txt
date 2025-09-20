@@ -1,0 +1,151 @@
+import { motion } from "framer-motion";
+import { Button } from "@/components/ui/button";
+
+export default function LandingPage() {
+  const whatsappBase = "https://wa.me/34689633167?text=";
+
+  return (
+    <div className="bg-black text-yellow-400 min-h-screen font-sans">
+      {/* Hero Section */}
+      <section className="flex flex-col items-center justify-center text-center px-6 py-20">
+        <motion.h1
+          initial={{ opacity: 0, y: -30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="text-5xl font-bold mb-4"
+        >
+          ecoom.ivaan
+        </motion.h1>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="text-lg max-w-2xl"
+        >
+          Soy Iván, tengo 19 años y en menos de un año en la reventa ya he generado más de
+          <span className="font-bold"> 20.000€</span>. He creado un método paso a paso para que cualquiera pueda empezar a ganar dinero desde su móvil.
+        </motion.p>
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2 }}
+          className="mt-8"
+        >
+          <a href={`${whatsappBase}Hola%20Iván,%20quiero%20empezar%20hoy%20mismo`} target="_blank" rel="noopener noreferrer">
+            <Button className="bg-yellow-400 text-black font-bold px-6 py-3 rounded-2xl shadow-lg hover:bg-yellow-500">
+              Empieza Hoy
+            </Button>
+          </a>
+        </motion.div>
+      </section>
+
+      {/* Results Section */}
+      <section className="px-6 py-20 bg-yellow-400 text-black text-center">
+        <h2 className="text-3xl font-bold mb-6">+20.000€ Generados en menos de 1 año</h2>
+        <p className="max-w-2xl mx-auto text-lg">
+          Desde revender vapers hasta montar tiendas online internacionales, he probado mil formas de vender y he reunido la experiencia en un sistema que funciona.
+        </p>
+      </section>
+
+      {/* How it Works */}
+      <section className="px-6 py-20 text-center">
+        <h2 className="text-3xl font-bold mb-12">Cómo Funciona</h2>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <motion.div whileHover={{ scale: 1.05 }} className="bg-yellow-400 text-black rounded-2xl p-6 shadow-lg">
+            <h3 className="text-xl font-bold mb-2">1. Consigue Proveedores</h3>
+            <p>Accede a mis contactos con los mejores precios y calidad del mercado.</p>
+          </motion.div>
+          <motion.div whileHover={{ scale: 1.05 }} className="bg-yellow-400 text-black rounded-2xl p-6 shadow-lg">
+            <h3 className="text-xl font-bold mb-2">2. Sigue el Paso a Paso</h3>
+            <p>Guías claras para vender en Vinted, Wallapop y hasta en tiendas online.</p>
+          </motion.div>
+          <motion.div whileHover={{ scale: 1.05 }} className="bg-yellow-400 text-black rounded-2xl p-6 shadow-lg">
+            <h3 className="text-xl font-bold mb-2">3. Genera Ingresos</h3>
+            <p>Aplica lo aprendido y empieza a generar ingresos reales desde tu móvil.</p>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Proveedores Section */}
+      <section className="px-6 py-20 bg-black text-yellow-400 text-center">
+        <h2 className="text-3xl font-bold mb-12">Accede a mis Proveedores</h2>
+        <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          {[
+            { name: "Ropa", price: "39.99€" },
+            { name: "Zapatillas", price: "39.99€" },
+            { name: "Tecnología Apple", price: "39.99€" },
+            { name: "Relojes de Lujo", price: "39.99€" },
+            { name: "Accesorios de Lujo", price: "39.99€" },
+            { name: "Perfumes", price: "39.99€" }
+          ].map((item, index) => (
+            <motion.div key={index} whileHover={{ scale: 1.05 }} className="bg-yellow-400 text-black rounded-2xl p-6 shadow-lg">
+              <h3 className="text-xl font-bold mb-2">{item.name}</h3>
+              <p className="mb-4">Accede a proveedores exclusivos de {item.name.toLowerCase()}.</p>
+              <a
+                href={`${whatsappBase}Hola%20Iván,%20quiero%20comprar%20el%20proveedor%20de%20${item.name}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button className="bg-black text-yellow-400 px-4 py-2 rounded-xl hover:bg-gray-900">
+                  Comprar por {item.price}
+                </Button>
+              </a>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Pack completo */}
+        <div className="mt-16 max-w-3xl mx-auto bg-yellow-400 text-black rounded-2xl p-8 shadow-lg">
+          <h3 className="text-2xl font-bold mb-4">Pack Completo</h3>
+          <p className="mb-4">
+            Incluye todos los proveedores, guías paso a paso, facturas y tickets editables.
+          </p>
+          <a
+            href={`${whatsappBase}Hola%20Iván,%20quiero%20comprar%20el%20Pack%20Completo`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button className="bg-black text-yellow-400 font-bold px-6 py-3 rounded-2xl hover:bg-gray-900">
+              Comprar por 78.99€
+            </Button>
+          </a>
+        </div>
+      </section>
+
+      {/* Curso rápido */}
+      <section className="px-6 py-20 bg-yellow-400 text-black text-center">
+        <h2 className="text-3xl font-bold mb-6">Curso Rápido de Reventa</h2>
+        <p className="max-w-xl mx-auto mb-8">
+          Aprende en minutos cómo empezar en la reventa y dar tus primeros pasos de forma sencilla.
+        </p>
+        <a
+          href={`${whatsappBase}Hola%20Iván,%20quiero%20acceder%20al%20Curso%20Rápido%20de%20Reventa`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <Button className="bg-black text-yellow-400 font-bold px-6 py-3 rounded-2xl hover:bg-gray-900">
+            Acceder por 1€
+          </Button>
+        </a>
+      </section>
+
+      {/* CTA */}
+      <section className="px-6 py-20 bg-yellow-400 text-black text-center">
+        <h2 className="text-3xl font-bold mb-6">¿Listo para empezar?</h2>
+        <p className="max-w-xl mx-auto mb-8">
+          Únete hoy mismo y accede a proveedores exclusivos, guías y mi experiencia real en reventa y e-commerce.
+        </p>
+        <a href={`${whatsappBase}Hola%20Iván,%20quiero%20empezar%20ya`} target="_blank" rel="noopener noreferrer">
+          <Button className="bg-black text-yellow-400 font-bold px-6 py-3 rounded-2xl shadow-lg hover:bg-gray-900">
+            Contactar por WhatsApp
+          </Button>
+        </a>
+      </section>
+
+      {/* Footer */}
+      <footer className="px-6 py-8 text-center text-gray-500 text-sm">
+        © 2025 ecoom.ivaan - Todos los derechos reservados
+      </footer>
+    </div>
+  );
+}
